@@ -14,17 +14,17 @@ int main(int argc, char* argv[]) {
 	if (argc < 2) {
         std::cout << "Para converter de romano: " << argv[0] << " <string>" << std::endl;
 		std::cout << "Para converter para romano: " << argv[0] << " <decimal>" << std::endl;
-        std::cout << "\nSuporta algarismos romanos acima de 3999 usando "  << Constants::VINCULUM << ". " << "E.g. " << Constants::VINCULUM <<  "X" << Constants::VINCULUM << "LMMLXIX" << std::endl;
+        std::cout << "Suporta algarismos romanos acima de 3999 usando "  << Constants::VINCULUM  << std::endl << "E.g. " << Constants::VINCULUM <<  "X" << Constants::VINCULUM << "LMMLXIX" << std::endl;
 		return 1;
 	}
-	
+
 	if (std::regex_match(argv[1], Constants::VALID_ALGARISMS_REGEX)) {
 		std::string romano = argv[1];
 		std::transform(romano.begin(), romano.end(), romano.begin(), ::toupper);
 		std::cout << DeRomano::paraLong(romano) << std::endl;
 		return 0;
 	}
-	
+
 	int32_t decimal;
 	try {
 		decimal = std::stoi(argv[1], nullptr, 0);
@@ -37,7 +37,7 @@ int main(int argc, char* argv[]) {
 		std::cerr << "Out of range." << std::endl;
 		return 1;
 	}
-	
+
 	if (0 < decimal && decimal <= 3999999) {
 		std::cout << ParaRomano::DeLong(decimal) << std::endl;
 	} else {
