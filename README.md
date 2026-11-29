@@ -18,7 +18,7 @@
 
 #### g++
 
- No terminal ` g++ -std=c++20 strings/Strings_pt_BR.cpp conversores/ParaRomano.cpp conversores/DeRomano.cpp Main.cpp -o out.o ` 
+ No terminal ` g++ -std=c++20 strings/Strings_pt_BR.cpp conversores/ParaRomano.cpp conversores/DeRomano.cpp Main.cpp -o out ` 
 
 ## Uso
 
@@ -35,3 +35,5 @@ Para utlizar outro caractere no lugar de _ (underscore) basta atualizar a linha 
 ## Observações
 
 O algoritmo em conversores/DeRomano.cpp asume que a entrada passada para o método foi validada e causa um erro caso receba um simbolo que não esta em constants/Constants.hpp
+
+Usar um caractere que tem um significado especial no regex como o valor do vinculum em constants/Constants.hpp:15 `constexpr inline static  char VINCULUM = '_';` pode quebrar o regex em constants/Constants.hpp:16 `const inline static std::regex VALID_ALGARISMS_REGEX`
