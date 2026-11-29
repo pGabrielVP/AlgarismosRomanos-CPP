@@ -1,4 +1,5 @@
 #include "DeRomano.hpp"
+#include "../constants/Constants.hpp"
 
 #include <cstdint>
 #include <string_view>
@@ -7,13 +8,13 @@ uint32_t DeRomano::paraLong(std::string_view algarismos) {
 	uint32_t total = 0;
 	size_t indiceCaractereAtual = 0;
 	while (indiceCaractereAtual < algarismos.length()) {
-		bool vinculumPair = algarismos.at(indiceCaractereAtual) == '_'
+		bool vinculumPair = algarismos.at(indiceCaractereAtual) == Constants::VINCULUM
 								&& indiceCaractereAtual + 3 < algarismos.length()
-								&& algarismos.at(indiceCaractereAtual + 2) == '_'
-								&& DeRomano::ROMAN_DECIMAL_MAP.contains(algarismos.substr(indiceCaractereAtual, 4));
-		bool vinculumSingle__NormalPair = algarismos.at(indiceCaractereAtual) == '_'
+								&& algarismos.at(indiceCaractereAtual + 2) == Constants::VINCULUM
+								&& Constants::ROMAN_DECIMAL_MAP.contains(algarismos.substr(indiceCaractereAtual, 4));
+		bool vinculumSingle__NormalPair = algarismos.at(indiceCaractereAtual) == Constants::VINCULUM
 											|| indiceCaractereAtual + 1 < algarismos.length()
-												&& DeRomano::ROMAN_DECIMAL_MAP.contains(algarismos.substr(indiceCaractereAtual, 2));
+												&& Constants::ROMAN_DECIMAL_MAP.contains(algarismos.substr(indiceCaractereAtual, 2));
 
 		auto key = vinculumPair
 					? algarismos.substr(indiceCaractereAtual, 4)
@@ -22,7 +23,7 @@ uint32_t DeRomano::paraLong(std::string_view algarismos) {
 						: algarismos.substr(indiceCaractereAtual, 1);
 
 		indiceCaractereAtual += key.length();
-		total += DeRomano::ROMAN_DECIMAL_MAP.at(key);
+		total += Constants::ROMAN_DECIMAL_MAP.at(key);
 	}
 	return total;
 }
