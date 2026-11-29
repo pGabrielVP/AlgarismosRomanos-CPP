@@ -1,6 +1,7 @@
 #include "conversores/ParaRomano.hpp"
 #include "conversores/DeRomano.hpp"
 #include "constants/Constants.hpp"
+#include "strings/Strings.hpp"
 
 #include <regex>
 #include <cctype>
@@ -12,9 +13,8 @@
 int main(int argc, char* argv[]) {
 
 	if (argc < 2) {
-        std::cout << "Para converter de romano: " << argv[0] << " <string>" << std::endl;
-		std::cout << "Para converter para romano: " << argv[0] << " <decimal>" << std::endl;
-        std::cout << "Suporta algarismos romanos acima de 3999 usando "  << Constants::VINCULUM  << std::endl << "E.g. " << Constants::VINCULUM <<  "X" << Constants::VINCULUM << "LMMLXIX" << std::endl;
+		std::cout << Strings::helpMessageUsageExample(argv[0]) << std::endl;
+        std::cout << Strings::helpMessageUsageInfo(std::string_view(&Constants::VINCULUM, 1)) << std::endl;
 		return 1;
 	}
 
@@ -30,18 +30,18 @@ int main(int argc, char* argv[]) {
 		decimal = std::stoi(argv[1], nullptr, 0);
 	}
 	catch (const std::invalid_argument& e) {
-		std::cerr << "Valor inválido" << std::endl;
+		std::cerr << Strings::errorMessageInvalidArgument() << std::endl;
 		return 1;
 	}
 	catch (const std::out_of_range& e) {
-		std::cerr << "Out of range." << std::endl;
+		std::cerr << Strings::errorMessageOutOfRange() << std::endl;
 		return 1;
 	}
 
 	if (0 < decimal && decimal <= 3999999) {
 		std::cout << ParaRomano::DeLong(decimal) << std::endl;
 	} else {
-		std::cout << "O valor deve estar entre 0 e 3999999" << std::endl;
+		std::cout << Strings::errorMessageOutOfRangeII() << std::endl;
 	}
 	return 0;
 }
