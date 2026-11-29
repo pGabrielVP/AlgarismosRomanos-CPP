@@ -15,7 +15,6 @@ class Constants
         const inline static std::string SIMBOLOS[] = { std::format("{0}M", VINCULUM), std::format("{0}C{0}M", VINCULUM), std::format("{0}D", VINCULUM), std::format("{0}C{0}D", VINCULUM), std::format("{0}C", VINCULUM), std::format("{0}X{0}C", VINCULUM), std::format("{0}L", VINCULUM), std::format("{0}X{0}L", VINCULUM), std::format("{0}X", VINCULUM), std::format("{0}I{0}X", VINCULUM), std::format("{0}V", VINCULUM), std::format("{0}I{0}V", VINCULUM), "M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I" };
 		const inline static int VALORES[] = { 1000000, 900000, 500000, 400000, 100000, 90000, 50000, 40000, 10000, 9000, 5000, 4000, 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1 };
         const inline static std::unordered_map<std::string_view, int> ROMAN_DECIMAL_MAP = { 
-                                                                                            {SIMBOLOS[25], VALORES[25]},
 																							{SIMBOLOS[24], VALORES[24]},
 																							{SIMBOLOS[23], VALORES[23]},
 																							{SIMBOLOS[22], VALORES[22]},
