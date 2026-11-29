@@ -14,9 +14,9 @@ namespace Strings {
             return "Valor inválido";
     }
     std::string errorMessageOutOfRange() {
-            return "exceção: out_of_range";  
+            return "Número muito grande";  
     }
     std::string errorMessageOutOfRangeII(){
-        return "O valor deve estar entre 0 e 3999999";
+        return "O valor deve estar entre 1 e 3999999";
     }
 }

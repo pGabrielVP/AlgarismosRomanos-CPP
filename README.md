@@ -4,6 +4,7 @@
 	- [Windows](#windows)
 	- [Linux](#linux)
 - [Uso](#uso)
+- [Observações](#observações)
 
 ## Compilando
 
@@ -11,7 +12,7 @@
 
 #### Visual Studio Build Tools 2022
  
- Powershell de Desenvolvedor ` cl /EHsc /std:c++20 .\strings\Strings_pt_BR .\conversores\DeRomano.cpp .\conversores\ParaRomano.cpp .\Main.cpp /Feout.exe `
+ Powershell de Desenvolvedor ` cl /EHsc /std:c++20 .\strings\Strings_pt_BR.cpp .\conversores\DeRomano.cpp .\conversores\ParaRomano.cpp .\Main.cpp /Feout.exe `
 
 ### Linux
 
@@ -30,3 +31,7 @@ O algoritmo suporta numeros maiores que 3999 usando _ (underscore). Eg. _XX reto
 O maior número suportado pelo algoritmo é 3.999.999 (três milhões, novecentos e noventa e nove mil, novecentos e noventa e nove) em ambas direções
 
 Para utlizar outro caractere no lugar de _ (underscore) basta atualizar a linha `constexpr inline static  char VINCULUM = '_';` em constants/Constants.hpp
+
+## Observações
+
+O algoritmo em conversores/DeRomano.cpp asume que a entrada passada para o método foi validada e causa um erro caso receba um simbolo que não esta em constants/Constants.hpp

@@ -2,11 +2,12 @@
 #include "../constants/Constants.hpp"
 
 #include <cstdint>
+#include <iterator>
 #include <string_view>
 
-uint32_t DeRomano::paraLong(std::string_view algarismos) {
-	uint32_t total = 0;
-	size_t indiceCaractereAtual = 0;
+std::uint32_t DeRomano::paraLong(std::string_view algarismos) {
+	std::uint32_t total = 0;
+	std::size_t indiceCaractereAtual = 0;
 	while (indiceCaractereAtual < algarismos.length()) {
 		bool vinculumPair = algarismos.at(indiceCaractereAtual) == Constants::VINCULUM
 								&& indiceCaractereAtual + 3 < algarismos.length()

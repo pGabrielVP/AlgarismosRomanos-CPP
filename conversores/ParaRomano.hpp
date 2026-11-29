@@ -6,7 +6,7 @@
 
 class ParaRomano {
 	public:
-		static std::string DeLong(uint32_t numToConvert);
+		static std::string DeLong(std::uint32_t numToConvert);
 };
 
 #endif

@@ -6,7 +6,7 @@
 
 class DeRomano {
 	public:
-		static uint32_t paraLong(std::string_view algarismos);
+		static std::uint32_t paraLong(std::string_view algarismos);
 };
 
 #endif
