@@ -7,10 +7,7 @@
 #include <utility>
 #include <string>
 
-DeRomano::DeRomano(char vinculum_, const std::vector<std::pair<std::string, std::uint32_t>>& romanoValores_) : vinculum(vinculum_) {
-	romanoValoresMap.reserve(std::size(romanoValores_));
-	romanoValoresMap.insert(romanoValores_.begin(), romanoValores_.end());
-}
+DeRomano::DeRomano(char vinculum_, const std::vector<std::pair<std::string, std::uint32_t>>& romanoValores_) : vinculum(vinculum_), romanoValoresMap(romanoValores_.begin(), romanoValores_.end()) {}
 
 std::uint32_t DeRomano::paraDecimal(std::string_view algarismos) {
 	std::string numeralRomano(algarismos);
