@@ -23,7 +23,7 @@ int main(int argc, char* argv[]) {
 
 	std::string romano = argv[1];
 	if (validador.isValidRoman(romano)) {
-		DeRomano deRomano(Constants::VINCULUM, Constants::ROMAN_DECIMAL_MAP);
+		DeRomano deRomano(Constants::VINCULUM, Constants::ROMANO_VALORES);
 		std::transform(romano.begin(), romano.end(), romano.begin(), ::toupper);
 		std::cout << deRomano.paraDecimal(romano) << std::endl;
 		return 0;
@@ -43,7 +43,7 @@ int main(int argc, char* argv[]) {
 	}
 
 	if (validador.isValidDecimal(decimal)) {
-		ParaRomano paraRomano(Constants::SIMBOLOS, Constants::VALORES);
+		ParaRomano paraRomano(Constants::ROMANO_VALORES);
 		std::cout << paraRomano.deDecimal(decimal) << std::endl;
 	} else {
 		std::cerr << Strings::errorMessageOutOfRangeII() << std::endl;

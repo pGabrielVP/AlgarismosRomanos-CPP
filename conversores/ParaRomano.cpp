@@ -1,19 +1,19 @@
 #include "ParaRomano.hpp"
-#include "../constants/Constants.hpp"
 
-#include <string>
-#include <vector>
-#include <cstdint>
 #include <iterator>
+#include <cstdint>
+#include <vector>
+#include <utility>
+#include <string>
 
-ParaRomano::ParaRomano(std::vector<std::string> simbolos_, std::vector<std::uint32_t> valores_) : simbolos(simbolos_), valores(valores_) {}
+ParaRomano::ParaRomano(const std::vector<std::pair<std::string, std::uint32_t>>& romanoValores_) : romanoValores(romanoValores_) {}
 
 std::string ParaRomano::deDecimal(std::uint32_t numToConvert){
 	std::string resultado = "";
-	for (std::size_t i = 0; i < std::size(valores); i++) {
-		while (numToConvert >= valores[i]) {
-			numToConvert = numToConvert - valores[i];
-			resultado = resultado + simbolos[i];
+	for (std::size_t i = 0; i < std::size(romanoValores); i++) {
+		while (numToConvert >= romanoValores[i].second) {
+			numToConvert = numToConvert - romanoValores[i].second;
+			resultado = resultado + romanoValores[i].first;
 		}
 	}
 	return resultado;

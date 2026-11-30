@@ -3,14 +3,14 @@
 
 #include <cstdint>
 #include <vector>
+#include <utility>
 #include <string>
 
 class ParaRomano {
 	private:
-		std::vector<std::string> simbolos;
-		std::vector<std::uint32_t> valores;
+		std::vector<std::pair<std::string, std::uint32_t>> romanoValores;
 	public:
-		ParaRomano(std::vector<std::string> simbolos, std::vector<std::uint32_t> valores);
+		ParaRomano(const std::vector<std::pair<std::string, std::uint32_t>>& romanoValores);
 		std::string deDecimal(std::uint32_t numToConvert);
 };
 
