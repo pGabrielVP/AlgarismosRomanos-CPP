@@ -23,6 +23,8 @@ namespace Constants
 		}
 		return map;
 	}();
+	const inline std::uint32_t MIN_VALUE = 1;
+	const inline std::uint32_t MAX_VALUE = 3999999;
 };
 
 #endif
