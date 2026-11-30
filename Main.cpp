@@ -44,7 +44,8 @@ int main(int argc, char* argv[]) {
 	}
 
 	if (validador.isValidDecimal(decimal)) {
-		std::cout << ParaRomano::DeLong(decimal) << std::endl;
+		ParaRomano paraRomano(Constants::SIMBOLOS, Constants::VALORES);
+		std::cout << paraRomano.deDecimal(decimal) << std::endl;
 	} else {
 		std::cerr << Strings::errorMessageOutOfRangeII() << std::endl;
 		return 1;
