@@ -10,7 +10,6 @@
 #include <cstdint>
 #include <cctype>
 #include <string>
-#include <regex>
 
 int main(int argc, char* argv[]) {
 

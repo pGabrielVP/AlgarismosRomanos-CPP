@@ -33,7 +33,7 @@ O algoritmo suporta números maiores que 3999 usando _ (underscore). Eg. _XX ret
 
 O maior número suportado pelo algoritmo é 3.999.999 (três milhões, novecentos e noventa e nove mil, novecentos e noventa e nove) em ambas as direções
 
-Para utlizar outro caractere no lugar de _ (underscore) basta atualizar a linha `constexpr inline static  char VINCULUM = '_';` em constants/Constants.hpp
+Para utlizar outro caractere no lugar de _ (underscore) basta atualizar a linha `constexpr inline char VINCULUM = '_';` em constants/Constants.hpp
 
 ## Arquitetura
 
@@ -55,4 +55,4 @@ Para utlizar outro caractere no lugar de _ (underscore) basta atualizar a linha 
 
 O algoritmo em conversores/DeRomano.cpp assume que a entrada passada para o método foi validada e causa um erro caso receba um símbolo que não está em constants/Constants.hpp
 
-Usar um caractere que tem um significado especial no regex como o valor do vinculum em constants/Constants.hpp:15 `constexpr inline static  char VINCULUM = '_';` pode quebrar o regex em constants/Constants.hpp:16 `const inline static std::regex VALID_ALGARISMS_REGEX`
+Usar um caractere que tem um significado especial no regex como o valor do vinculum em constants/Constants.hpp:15 `constexpr inline char VINCULUM = '_';` pode quebrar o regex em constants/Constants.hpp:16 `const inline std::regex VALID_ALGARISMS_REGEX`
