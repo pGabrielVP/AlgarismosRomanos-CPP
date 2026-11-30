@@ -15,13 +15,13 @@
 
 #### Visual Studio Build Tools 2022
  
- Powershell de Desenvolvedor ` cl /EHsc /std:c++20 .\strings\Strings_pt_BR.cpp .\conversores\DeRomano.cpp .\conversores\ParaRomano.cpp .\Main.cpp /Feout.exe `
+ Powershell de Desenvolvedor ` cl /EHsc /std:c++20 .\validador\Validador.cpp .\strings\Strings_pt_BR.cpp .\conversores\DeRomano.cpp .\conversores\ParaRomano.cpp .\Main.cpp /Feout.exe `
 
 ### Linux
 
 #### g++
 
- No terminal ` g++ -std=c++20 strings/Strings_pt_BR.cpp conversores/ParaRomano.cpp conversores/DeRomano.cpp Main.cpp -o out ` 
+ No terminal ` g++ -std=c++20 validador/Validador.cpp strings/Strings_pt_BR.cpp conversores/ParaRomano.cpp conversores/DeRomano.cpp Main.cpp -o out ` 
 
 ## Uso
 
@@ -41,7 +41,7 @@ Para utlizar outro caractere no lugar de _ (underscore) basta atualizar a linha 
 
 `conversores/DeRomano.hpp` e `conversores/DeRomano.cpp` declara e define a classe que converte números de romano para decimal
 
-`conversores/ParaRomano.hpp` e `conversores/ParaRomano.cpp` declara e define a classe que convete números de decimal para romano
+`conversores/ParaRomano.hpp` e `conversores/ParaRomano.cpp` declara e define a classe que converte números de decimal para romano
 
 `strings/Strings.hpp` declara strings que são usadas pela aplicação
 

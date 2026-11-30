@@ -1,6 +1,7 @@
 #include "conversores/ParaRomano.hpp"
 #include "conversores/DeRomano.hpp"
 #include "constants/Constants.hpp"
+#include "validador/Validador.hpp"
 #include "strings/Strings.hpp"
 
 #include <regex>
@@ -19,12 +20,10 @@ int main(int argc, char* argv[]) {
 		return 1;
 	}
 
+	Validador validador(Constants::VALID_ALGARISMS_REGEX, Constants::MIN_VALUE, Constants::MAX_VALUE);
+
 	std::string romano = argv[1];
-	if(romano.empty()){
-		std::cerr << Strings::errorMessageInvalidArgument() << std::endl;
-		return 1;
-	}
-	if (std::regex_match(romano, Constants::VALID_ALGARISMS_REGEX)) {
+	if (validador.isValidRoman(romano)) {
 		std::transform(romano.begin(), romano.end(), romano.begin(), ::toupper);
 		std::cout << DeRomano::paraLong(romano) << std::endl;
 		return 0;
@@ -43,7 +42,7 @@ int main(int argc, char* argv[]) {
 		return 1;
 	}
 
-	if (0 < decimal && decimal <= 3999999) {
+	if (validador.isValidDecimal(decimal)) {
 		std::cout << ParaRomano::DeLong(decimal) << std::endl;
 	} else {
 		std::cerr << Strings::errorMessageOutOfRangeII() << std::endl;
