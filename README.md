@@ -1,9 +1,12 @@
 # AlgarismosRomanos-CPP
 
+## Índice
+
 - [Compilando](#compilando)
 	- [Windows](#windows)
 	- [Linux](#linux)
 - [Uso](#uso)
+- [Arquitetura](#arquitetura)
 - [Observações](#observações)
 
 ## Compilando
@@ -31,6 +34,22 @@ O algoritmo suporta números maiores que 3999 usando _ (underscore). Eg. _XX ret
 O maior número suportado pelo algoritmo é 3.999.999 (três milhões, novecentos e noventa e nove mil, novecentos e noventa e nove) em ambas as direções
 
 Para utlizar outro caractere no lugar de _ (underscore) basta atualizar a linha `constexpr inline static  char VINCULUM = '_';` em constants/Constants.hpp
+
+## Arquitetura
+
+`constants/Constants.hpp` define constantes para configurar a aplicação
+
+`conversores/DeRomano.hpp` e `conversores/DeRomano.cpp` declara e define a classe que converte números de romano para decimal
+
+`conversores/ParaRomano.hpp` e `conversores/ParaRomano.cpp` declara e define a classe que convete números de decimal para romano
+
+`strings/Strings.hpp` declara strings que são usadas pela aplicação
+
+`strings/Strings_pt_BR.cpp` define strings localizadas em português brasileiro
+
+`validador/Validador.hpp` e `validador/Validador.cpp` declara e define a classe que válida a entrada do usuário
+
+`Main.cpp` ponto de entrada da aplicação
 
 ## Observações
 
