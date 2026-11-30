@@ -1,7 +1,7 @@
 #include "Strings.hpp"
 
-#include <format>
 #include <string_view>
+#include <format>
  
 namespace Strings {
     std::string helpMessageUsageExample(std::string_view runCommand) {

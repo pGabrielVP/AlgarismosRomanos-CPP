@@ -1,8 +1,8 @@
-#include <string>
-#include <string_view>
-
 #ifndef Strings_H
 #define Strings_H
+
+#include <string_view>
+#include <string>
 
 namespace Strings {
     std::string helpMessageUsageExample(std::string_view runCommand);

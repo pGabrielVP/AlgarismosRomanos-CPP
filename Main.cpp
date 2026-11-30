@@ -4,13 +4,13 @@
 #include "validador/Validador.hpp"
 #include "strings/Strings.hpp"
 
-#include <regex>
+#include <string_view>
+#include <algorithm>
+#include <iostream>
+#include <cstdint>
 #include <cctype>
 #include <string>
-#include <cstdint>
-#include <iostream>
-#include <algorithm>
-#include <string_view>
+#include <regex>
 
 int main(int argc, char* argv[]) {
 
@@ -24,8 +24,9 @@ int main(int argc, char* argv[]) {
 
 	std::string romano = argv[1];
 	if (validador.isValidRoman(romano)) {
+		DeRomano deRomano(Constants::VINCULUM, Constants::ROMAN_DECIMAL_MAP);
 		std::transform(romano.begin(), romano.end(), romano.begin(), ::toupper);
-		std::cout << DeRomano::paraLong(romano) << std::endl;
+		std::cout << deRomano.paraDecimal(romano) << std::endl;
 		return 0;
 	}
 
