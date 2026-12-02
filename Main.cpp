@@ -1,3 +1,4 @@
+#include "configuracao/Configuracao.hpp"
 #include "conversores/include/ParaRomano.hpp"
 #include "conversores/include/DeRomano.hpp"
 #include "configuracao/Configuracao.hpp"
