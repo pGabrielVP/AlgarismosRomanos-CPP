@@ -39,6 +39,10 @@ Para utlizar outro caractere no lugar de _ (underscore) basta atualizar a linha 
 
 `constants/Constants.hpp` define constantes para configurar a aplicação
 
+`configuracao/Configuracao.hpp` declara a classe de configuração da aplicação e um struct com os valores que podem ser configurados
+
+`configuracao/Configuracao.cpp` define a classe de configuração com os valores recebidos pelo construtor, ou valores padrão
+
 `conversores/DeRomano.hpp` e `conversores/DeRomano.cpp` declara e define a classe que converte números de romano para decimal
 
 `conversores/ParaRomano.hpp` e `conversores/ParaRomano.cpp` declara e define a classe que converte números de decimal para romano
