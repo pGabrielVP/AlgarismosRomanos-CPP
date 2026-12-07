@@ -3,31 +3,19 @@
 ## Índice
 
 - [Compilando](#compilando)
-	- [Windows](#windows)
-	- [Linux](#linux)
 - [Uso](#uso)
 - [Arquitetura](#arquitetura)
 - [Observações](#observações)
 
 ## Compilando
 
-### Windows
-
-#### Visual Studio Build Tools 2022
- 
- Powershell de Desenvolvedor ` cl /EHsc /std:c++20 .\validador\Validador.cpp .\strings\Strings_pt_BR.cpp .\conversores\DeRomano.cpp .\conversores\ParaRomano.cpp .\Main.cpp /Feout.exe `
-
-### Linux
-
-#### g++
-
- No terminal ` g++ -std=c++20 validador/Validador.cpp strings/Strings_pt_BR.cpp conversores/ParaRomano.cpp conversores/DeRomano.cpp Main.cpp -o out ` 
+`cmake -B build` e `cmake --build build`
 
 ## Uso
 
- `./out <numero>`  ou `.\out.exe <numero>` para converter um número decimal para algarismos romanos
+ `./build/Romano <numero>`  ou `.\build\Romano.exe <numero>` para converter um número decimal para algarismos romanos
  
- `./out <string>` ou `.\out.exe <string>` para converter algarismos romanos para um número decimal
+ `./build/Romano <string>` ou `.\build\Romano.exe <string>` para converter algarismos romanos para um número decimal
 
 O algoritmo suporta números maiores que 3999 usando _ (underscore). Eg. _XX retorna 10010 e _VM retorna 6000
 
