@@ -1,5 +1,5 @@
-#include "conversores/ParaRomano.hpp"
-#include "conversores/DeRomano.hpp"
+#include "conversores/include/ParaRomano.hpp"
+#include "conversores/include/DeRomano.hpp"
 #include "constants/Constants.hpp"
 #include "validador/Validador.hpp"
 #include "strings/Strings.hpp"
