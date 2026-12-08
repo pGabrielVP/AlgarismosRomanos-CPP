@@ -15,7 +15,9 @@ target_sources(Conversores
     PUBLIC
         FILE_SET publicHeaders
         TYPE HEADERS
+        BASE_DIRS
+            include
         FILES
-            DeRomano.hpp
-            ParaRomano.hpp            
+            include/DeRomano.hpp
+            include/ParaRomano.hpp            
 )

@@ -11,6 +11,7 @@ target_sources(Romano
     PRIVATE
         Main.cpp
         validador/Validador.cpp
+        configuracao/Configuracao.cpp
         strings/Strings_pt_BR.cpp
 )
 
