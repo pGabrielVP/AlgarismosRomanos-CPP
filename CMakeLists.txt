@@ -5,20 +5,21 @@ project(Romano)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED on)
 
-add_executable(Romano)
+add_executable(romano)
 
-target_sources(Romano
+target_sources(romano
     PRIVATE
         Main.cpp
-        validador/Validador.cpp
         strings/Strings_pt_BR.cpp
 )
 
 add_subdirectory(conversores)
+add_subdirectory(validador)
 
-target_link_libraries(Romano
+target_link_libraries(romano
     PRIVATE
-        Conversores
+        conversores
+        validador
 )
 
 include_directories(constants)

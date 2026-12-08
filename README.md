@@ -13,9 +13,9 @@
 
 ## Uso
 
- `./build/Romano <numero>`  ou `.\build\Romano.exe <numero>` para converter um número decimal para algarismos romanos
+ `./build/romano <numero>`  ou `.\build\romano.exe <numero>` para converter um número decimal para algarismos romanos
  
- `./build/Romano <string>` ou `.\build\Romano.exe <string>` para converter algarismos romanos para um número decimal
+ `./build/romano <string>` ou `.\build\romano.exe <string>` para converter algarismos romanos para um número decimal
 
 O algoritmo suporta números maiores que 3999 usando _ (underscore). Eg. _XX retorna 10010 e _VM retorna 6000
 
