@@ -12,6 +12,13 @@ target_sources(Romano
         Main.cpp
         validador/Validador.cpp
         strings/Strings_pt_BR.cpp
-        conversores/DeRomano.cpp
-        conversores/ParaRomano.cpp
 )
+
+add_subdirectory(conversores)
+
+target_link_libraries(Romano
+    PRIVATE
+        Conversores
+)
+
+include_directories(constants)
