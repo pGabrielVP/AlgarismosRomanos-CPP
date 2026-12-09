@@ -10,6 +10,7 @@ add_executable(romano)
 target_sources(romano
     PRIVATE
         Main.cpp
+        configuracao/Configuracao.cpp
         strings/Strings_pt_BR.cpp
 )
 
