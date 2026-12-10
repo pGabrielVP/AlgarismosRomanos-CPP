@@ -46,5 +46,3 @@ Para utlizar outro caractere no lugar de _ (underscore) passe um objeto `Opcao` 
 ## Observações
 
 O algoritmo em conversores/DeRomano.cpp assume que a entrada passada para o método foi validada
-
-Usar um caractere que tem um significado especial no regex como o valor do vinculum quebra o regex

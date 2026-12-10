@@ -21,7 +21,7 @@
 
 Supports algarisms over 3999 using vinculum _ (underscore). Eg. _XX = 10010 and _VM = 6000
 
-The maximum supported value by the algarism is 3,999,999 (three million, nine hundred thousand and ninety nine, nine hundred and ninety nine) both ways: roman <--> decimal
+The maximum supported value by the algorithm is 3,999,999 (three million, nine hundred thousand and ninety nine, nine hundred and ninety nine) both ways: roman <--> decimal
 
 To use another character for vinculum _ (underscore) set it passing a `Opcao` object to `Configuracao`'s constructor
 
@@ -48,5 +48,3 @@ To use another character for vinculum _ (underscore) set it passing a `Opcao` ob
 ## Observations
 
 The algorithms in `conversores/` assumes valid input
-
-Using a regex meta character for vinculum breaks the regex 

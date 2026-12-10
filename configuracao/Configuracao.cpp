@@ -1,5 +1,6 @@
 #include "Configuracao.hpp"
 
+std::string Configuracao::escapeUnsafeCharacter(char c){std::string ch{c};if(unsafeCharacters.contains(c)) return "\\" + ch; return ch;};
 const std::vector<std::pair<std::string, std::uint32_t>>& Configuracao::getRomanoValores(){return romanoValores;};
 const std::regex& Configuracao::getRegexNumeraisValidos(){return regexNumeraisValidos;};
 std::uint32_t Configuracao::getValorMaximo(){return valorMaximo;};
@@ -7,13 +8,14 @@ std::uint32_t Configuracao::getValorMinimo(){return valorMinimo;};
 char Configuracao::getVinculum(){return vinculum;};
 
 Configuracao::Configuracao(const Opcao& opcao){
+	unsafeCharacters = {'^', '$', '\\', '.', '*', '+', '?', '(', ')', '[', ']', '{', '}', '|'};
     vinculum = opcao.vinculum.value_or('_');
-    valorMaximo = opcao.valorMaximo.value_or(3999999);
-    valorMinimo = opcao.valorMinimo.value_or(1);
+    valorMaximo = 3999999;
+    valorMinimo = 1;
     regexNumeraisValidos = std::regex(
 		std::format(
 			R"((?=.)^({0}M){{0,3}}(({0}C{0}M)|({0}C{0}D)|({0}D)?({0}C){{0,3}})(({0}X{0}C)|({0}X{0}L)|({0}L)?({0}X){{0,3}})(({0}I{0}X)|({0}I{0}V)|({0}V)?)M{{0,3}}(CM|CD|D?C{{0,3}})(XC|XL|L?X{{0,3}})(IX|IV|V?I{{0,3}})$)",
-			vinculum),
+			escapeUnsafeCharacter(vinculum)),
 			std::regex_constants::icase);
     romanoValores = {
 		{std::format("{0}M", vinculum), 1000000}, {std::format("{0}C{0}M", vinculum), 900000},

@@ -1,6 +1,7 @@
 #ifndef Configuracao_H
 #define Configuracao_H
 
+#include <unordered_set>
 #include <optional>
 #include <cstdint>
 #include <format>
@@ -11,13 +12,13 @@
 
 struct Opcao {
     std::optional<char> vinculum{};
-    std::optional<std::uint32_t> valorMaximo{};
-    std::optional<std::uint32_t> valorMinimo{};
 };
 
 class Configuracao {
     private:
         std::vector<std::pair<std::string, std::uint32_t>> romanoValores;
+        std::unordered_set<char>  unsafeCharacters;
+        std::string escapeUnsafeCharacter(char c);    
         std::regex regexNumeraisValidos;
         std::uint32_t valorMaximo;
         std::uint32_t valorMinimo;
