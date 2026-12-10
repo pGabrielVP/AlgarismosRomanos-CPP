@@ -1,0 +1,19 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "lang-pt_BR",
+      "cacheVariables": {
+        "LANG_EN": "OFF",
+        "LANG_PT": "ON"
+      }
+    },
+    {
+      "name": "lang-en",
+      "cacheVariables": {
+        "LANG_EN": "ON",
+        "LANG_PT": "OFF"
+      }
+    }
+  ]
+}

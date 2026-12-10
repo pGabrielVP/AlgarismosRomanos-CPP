@@ -1,6 +1,6 @@
 # RomanNumeralConverter
 
-[Ler readme em português]()
+[pt_BR](https://github.com/pGabrielVP/AlgarismosRomanos-CPP/blob/feature/classe-configuracao/README_pt_BR.md)
 
 ## Index
 
@@ -11,7 +11,7 @@
 
 ## Compiling
 
-`cmake -B build` e `cmake --build build`
+`cmake -B build --preset lang-en` e `cmake --build build`
 
 ## Use
 

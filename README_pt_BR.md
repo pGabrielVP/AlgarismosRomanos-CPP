@@ -9,7 +9,7 @@
 
 ## Compilando
 
-`cmake -B build` e `cmake --build build`
+`cmake -B build --preset lang-pt_BR` e `cmake --build build`
 
 ## Uso
 
