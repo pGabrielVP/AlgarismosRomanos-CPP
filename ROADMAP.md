@@ -2,6 +2,5 @@
 - [x] refatorar conversores/ e validador/ para uma biblioteca
 - [ ] adicionar testes
 - [ ] traduzir projeto para inglês
-- [ ] traduzir README para inglês
-- [ ] melhorar localização / adicionar novas localizações
-- [ ] adicionar classe de configuração
+- [x] traduzir README para inglês
+- [x] adicionar classe de configuração

@@ -1,48 +1,52 @@
-# AlgarismosRomanos-CPP
+# RomanNumeralConverter
 
-## Índice
+[Ler readme em português]()
 
-- [Compilando](#compilando)
-- [Uso](#uso)
-- [Arquitetura](#arquitetura)
-- [Observações](#observações)
+## Index
 
-## Compilando
+- [Compiling](#compiling)
+- [Use](#use)
+- [Architecture](#architecture)
+- [Observations](#Observations)
+
+## Compiling
 
 `cmake -B build` e `cmake --build build`
 
-## Uso
+## Use
 
- `./build/romano <numero>`  ou `.\build\romano.exe <numero>` para converter um número decimal para algarismos romanos
+ `./build/romano <number>`  or `.\build\romano.exe <number>` to convert a decimal number to roman
  
- `./build/romano <string>` ou `.\build\romano.exe <string>` para converter algarismos romanos para um número decimal
+ `./build/romano <string>` or `.\build\romano.exe <string>` to convert a roman numeral to decimal
 
-O algoritmo suporta números maiores que 3999 usando _ (underscore). Eg. _XX retorna 10010 e _VM retorna 6000
+Supports algarisms over 3999 using vinculum _ (underscore). Eg. _XX = 10010 and _VM = 6000
 
-O maior número suportado pelo algoritmo é 3.999.999 (três milhões, novecentos e noventa e nove mil, novecentos e noventa e nove) em ambas as direções
+The maximum supported value by the algarism is 3,999,999 (three million, nine hundred thousand and ninety nine, nine hundred and ninety nine) both ways: roman <--> decimal
 
-Para utlizar outro caractere no lugar de _ (underscore) passe um objeto `Opcao` para o construtor de `Configuracao`
+To use another character for vinculum _ (underscore) set it passing a `Opcao` object to `Configuracao`'s constructor
 
-## Arquitetura
+## Architecture
 
-`configuracao/Configuracao.hpp` declara a classe de configuração da aplicação e um struct com os valores que podem ser configurados
+`configuracao/Configuracao.hpp` declares the configuration class and a struct with the values that can be changed
 
-`configuracao/Configuracao.cpp` define a classe de configuração com os valores recebidos pelo construtor, ou valores padrão
+`configuracao/Configuracao.cpp` defines the configuration class
 
-`conversores/DeRomano.hpp` e `conversores/DeRomano.cpp` declara e define a classe que converte números de romano para decimal
+`conversores/DeRomano.hpp` e `conversores/DeRomano.cpp` declares and defines the class responsible for converting roman numerals to decimal
 
-`conversores/ParaRomano.hpp` e `conversores/ParaRomano.cpp` declara e define a classe que converte números de decimal para romano
+`conversores/ParaRomano.hpp` e `conversores/ParaRomano.cpp` declares and defines the class that converts decimal numbers to roman numerals
 
-`strings/Strings.hpp` declara strings que são usadas pela aplicação
+`strings/Strings.hpp` declares the strings used by the application
 
-`strings/Strings_pt_BR.cpp` define strings localizadas em português brasileiro
+`strings/Strings_pt_BR.cpp` defines strings localized in brazillian portuguese
 
-`validador/Validador.hpp` e `validador/Validador.cpp` declara e define a classe que válida a entrada do usuário
+`strings/Strings_en.cpp` defines strings localized in english
 
-`Main.cpp` ponto de entrada da aplicação
+`validador/Validador.hpp` e `validador/Validador.cpp` declares and defines the class responsible for validating input
 
-## Observações
+`Main.cpp` application's entry point
 
-O algoritmo em conversores/DeRomano.cpp assume que a entrada passada para o método foi validada
+## Observations
 
-Usar um caractere que tem um significado especial no regex como o valor do vinculum quebra o regex
+The algorithms in `conversores/` assumes valid input
+
+Using a regex meta character for vinculum breaks the regex 
